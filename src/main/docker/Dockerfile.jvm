@@ -9,7 +9,7 @@ RUN cd react-ui && npm run build
 
 FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /app
-COPY ../../.. ./
+COPY . ./
 COPY --from=frontend /app/src/main/resources/static/ ./src/main/resources/static/
 RUN mvn clean package --file pom.xml -Dskip.installnodenpm -Dskip.npm
 
