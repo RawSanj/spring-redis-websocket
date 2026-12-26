@@ -16,11 +16,16 @@ spec:
         spec:
             containers:
                 -   name: redis
-                    image: 'bitnami/redis:4.0.11-r6'
+                    image: 'docker.io/library/redis:7.2.3'
                     ports:
                         -   containerPort: 6379
+                    command:
+                        - /bin/sh
+                        - -c
+                    args:
+                        - exec redis-server --requirepass "$REDIS_PASSWORD"
                     volumeMounts:
-                        -   mountPath: "/bitnami"
+                        -   mountPath: "/data"
                             name: cache-volume
                     env:
                         -   name: REDIS_PASSWORD
@@ -51,4 +56,4 @@ metadata:
     name: redis-secret
 type: Opaque
 data:
-    REDIS_PASSWORD: U3VwZXJTZWNyZXRSZWRpc1Bhc3N3b3JkCg==
+    REDIS_PASSWORD: U3VwZXJTZWNyZXRSZWRpc1Bhc3N3b3Jk

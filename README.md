@@ -42,20 +42,13 @@ Install and run [Redis] locally or on Docker.
 
 To run Redis in Docker:
 ```sh
-$ docker run -d -p 6379:6379 -e REDIS_PASSWORD=SuperSecretRedisPassword bitnami/redis:7.2.3
+$ docker run -d -p 6379:6379 docker.io/library/redis:7.2.3 redis-server --requirepass SuperSecretRedisPassword
 ```
 
 ##### Pre-requisite for GraalVM Native Image:
-This application uses Spring Data Redis APIs which doesn't have default GraalVM hints/config and graalvm-native image fails to run with errors.
-
-Hence, this application is configured to use GraalVMVM native image tracing agent allows intercepting reflection, resources or proxy usage on the JVM by running simple Integration Tests which requires Redis.
-
-1. To run integration test which uses [Redis TestContainers](https://www.testcontainers.org/supported_docker_environment) so [Docker] should be configured properly to run [Testcontainers]
-2. You also need to install [GraalVMVM JDK](https://github.com/graalvm/graalvm-ce-builds/releases/tag/vm-22.3.0) and [native-image](https://www.graalvm.org/reference-manual/native-image) component:
-   ```sh
-   $ sdk install java 25.6.5.1-graalce         # Using [SDKMAN](https://sdkman.io/jdks) install GraalVMVM distribution of JDK
-   $ sdk use java 25.6.5.1-graalce
-   ```
+To build a native executable locally, install GraalVM JDK 25 with its Native Image support. The integration tests use
+[Redis Testcontainers](https://www.testcontainers.org/supported_docker_environment), so Docker must also be available.
+The application registers Spring AOT runtime hints for its Redis-serialized model types; no tracing-agent run is required.
 
 ##### Clone repo:
 ```sh
@@ -68,9 +61,9 @@ Build and run the **spring-redis-websocket** application:
 ```sh
 $ cd spring-redis-websocket
 
-$ mvn clean package
+$ ./mvnw clean package
 
-$ mvn spring-boot:run
+$ ./mvnw spring-boot:run
 ```
 
 #### Build GraalVM Native Image of the application:
@@ -79,7 +72,7 @@ Build and run the **spring-redis-websocket** native image:
 ```sh
 $ cd spring-redis-websocket
 
-$ mvn -Pnative clean package
+$ ./mvnw -Pnative clean package -DskipNativeImage=false
 
 $ target/spring-redis-websocket # run the executable binary
 ```
@@ -93,19 +86,19 @@ $ target/spring-redis-websocket # run the executable binary
 Build the JAR file:
 
 ```sh
-$ mvn clean package
+$ ./mvnw clean package
 ```
 
 Build Docker image:
 
 ```sh
-$ mvn clean spring-boot:build-image
+$ ./mvnw clean spring-boot:build-image
 ```
 
 Build GraalVM Native Docker image:
 
 ```sh
-$ mvn -Pnative clean spring-boot:build-image
+$ ./mvnw -Pnative clean spring-boot:build-image
 ```
 
 Run docker image:
@@ -122,7 +115,7 @@ Run multiple instances of *spring-redis-websocket* locally load balanced via [Tr
 
 ```sh
 $ cd src/main/docker
-$ docker-compose up
+$ docker compose up
 ```
 
 #### Or try [Play with Docker] to quickly setup Docker and run in browser:
@@ -138,7 +131,7 @@ $ docker-compose up
 4. Run multiple instances of *spring-redis-websocket*:
 	```sh
 	$ cd spring-redis-websocket/src/main/docker
-	$ docker-compose up
+	$ docker compose up
 	```
 
 ### Run in Kubernetes

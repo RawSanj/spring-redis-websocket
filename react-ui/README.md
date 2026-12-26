@@ -7,7 +7,7 @@ Vite; served by the Spring Boot app from `src/main/resources/static`.
 
 1. Start Redis (see `src/main/docker/docker-compose.yml`).
 2. Start Spring Boot: `./mvnw spring-boot:run` (serves API on `:8080`).
-3. In another terminal: `cd react-ui && npm install && npm run dev`.
+3. In another terminal: `cd react-ui && npm ci && npm run dev` (uses the committed lockfile).
 4. Open http://localhost:5173 — `/redis-chat`, `/message`, and `/management`
    are proxied to the backend, so connect/send behave like production.
 
