@@ -15,6 +15,7 @@ class RuntimeHintsConfigTest {
 		RuntimeHints hints = new RuntimeHints();
 		new RuntimeHintsConfig.SerdeRuntimeHints().registerHints(hints, getClass().getClassLoader());
 		assertThat(RuntimeHintsPredicates.reflection().onType(ChatMessage.class)).accepts(hints);
+		assertThat(RuntimeHintsPredicates.reflection().onMethodInvocation(ChatMessage.class, "getId")).accepts(hints);
 		assertThat(RuntimeHintsPredicates.reflection().onType(Message.class)).accepts(hints);
 	}
 }

@@ -20,7 +20,7 @@ import org.testcontainers.containers.GenericContainer;
 )
 public class AbstractRedisContainerBaseTest {
 
-	private static final String REDIS_IMAGE = "redis:7.4-alpine";
+	private static final String REDIS_IMAGE = "docker.io/library/redis:7.2.3";
 	private static final String REDIS_PASSWORD = "SuperSecretRedisPassword";
 	private static final Integer REDIS_PORT = 6379;
 

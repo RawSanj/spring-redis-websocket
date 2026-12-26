@@ -23,16 +23,15 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock # So that Traefik can listen to the Docker events
 
   redis:
-    image: bitnami/redis:7.2.3
+    image: docker.io/library/redis:7.2.3
     restart: unless-stopped
     labels:
       - traefik.enabled=false
-    environment:
-      - REDIS_PASSWORD=SuperSecretRedisPassword
+    command: ["redis-server", "--requirepass", "SuperSecretRedisPassword"]
     ports:
       - "6379:6379"
     volumes:
-      - 'redis_data:/bitnami/redis/data'
+      - 'redis_data:/data'
 
   spring-chat-jvm:
     image: rawsanj/spring-redis-websocket:4.0.0-jvm
